@@ -1,0 +1,227 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poppins:wght@300;400;500;600&family=Cinzel:wght@400;700&family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", serif;
+  --font-cinzel: "Cinzel", serif;
+  --font-sans: "Poppins", sans-serif;
+  --font-editorial: "Cormorant Garamond", serif;
+  --font-display: "Cinzel", serif;
+
+  --color-peacock-blue: #0A192F;
+  --color-peacock-deep: #050C16;
+  --color-emerald: #0E5E6F;
+  --color-teal-royal: #008080;
+  --color-gold-luxury: #D4AF37;
+  --color-gold-bright: #FFD700;
+  --color-sand: #C2B280;
+  --color-beige: #F5F5DC;
+  --color-warm-gray: #8E806A;
+  --color-champagne: #F8F1E5;
+  --color-cream: #FAFAFA;
+  --color-ink: #1a1a1a;
+}
+
+@layer base {
+  body {
+    @apply bg-cream text-ink font-sans antialiased overflow-x-hidden cursor-none selection:bg-sand selection:text-white;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif tracking-tight;
+  }
+}
+
+.hero-warm-overlay {
+  background: linear-gradient(to bottom, rgba(245, 245, 220, 0.8) 0%, rgba(245, 245, 220, 0.2) 50%, transparent 100%);
+}
+
+.text-editorial-bold {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.btn-sand {
+  @apply bg-sand text-white px-12 py-5 rounded-full font-bold uppercase tracking-[0.3em] transition-all duration-500 hover:scale-110 hover:shadow-[0_0_30px_rgba(194,178,128,0.6)];
+}
+
+.text-mask-gold {
+  background: linear-gradient(
+    to right,
+    #D4AF37 20%,
+    #FFD700 40%,
+    #FFD700 60%,
+    #D4AF37 80%
+  );
+  background-size: 200% auto;
+  color: #000;
+  background-clip: text;
+  text-fill-color: transparent;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shine 3s linear infinite;
+}
+
+@keyframes shine {
+  to {
+    background-position: 200% center;
+  }
+}
+
+.hero-gradient-overlay {
+  background: radial-gradient(circle at center, transparent 0%, rgba(10, 25, 47, 0.4) 50%, rgba(10, 25, 47, 0.9) 100%);
+}
+
+.letterbox-frame {
+  @apply fixed inset-0 pointer-events-none z-[150] border-[20px] md:border-[40px] border-peacock-deep opacity-0 transition-opacity duration-1000;
+}
+
+.letterbox-active .letterbox-frame {
+  @apply opacity-100;
+}
+
+.text-mask {
+  background: linear-gradient(to bottom, #C6A75E 0%, #F8F1E5 50%, #C6A75E 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-size: 200% 200%;
+  animation: text-shine 5s linear infinite;
+}
+
+@keyframes text-shine {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+.custom-cursor {
+  @apply fixed top-0 left-0 w-8 h-8 border border-gold-luxury rounded-full pointer-events-none z-[9999] mix-blend-difference transition-transform duration-100 ease-out;
+}
+
+.custom-cursor-dot {
+  @apply fixed top-0 left-0 w-1 h-1 bg-gold-luxury rounded-full pointer-events-none z-[9999] transition-transform duration-75 ease-out;
+}
+
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .bento-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .bento-grid {
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(2, 400px);
+  }
+}
+
+.bento-item {
+  @apply relative overflow-hidden rounded-3xl;
+}
+
+.editorial-title {
+  font-size: clamp(4rem, 15vw, 12rem);
+  line-height: 0.85;
+  letter-spacing: -0.04em;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.glass-card {
+  @apply bg-white/10 backdrop-blur-2xl border border-white/20 shadow-2xl;
+}
+
+.editorial-text {
+  font-family: var(--font-editorial);
+  font-style: italic;
+}
+
+.glass-panel {
+  @apply bg-white/5 backdrop-blur-xl border border-white/10;
+}
+
+.gold-border-glow {
+  @apply border border-gold-luxury/30;
+  box-shadow: 0 0 20px rgba(198, 167, 94, 0.15);
+}
+
+.gold-divider {
+  @apply w-full h-[1px] bg-gradient-to-r from-transparent via-gold-luxury to-transparent relative;
+  box-shadow: 0 0 15px rgba(198, 167, 94, 0.5);
+}
+
+.gold-divider::after {
+  content: '';
+  @apply absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-3 h-3 bg-gold-luxury rotate-45;
+  box-shadow: 0 0 10px rgba(198, 167, 94, 0.8);
+}
+
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shimmer::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    45deg,
+    transparent,
+    rgba(255, 255, 255, 0.1),
+    transparent
+  );
+  transform: rotate(45deg);
+  animation: shimmer-btn 3s infinite;
+}
+
+@keyframes shimmer-btn {
+  0% { transform: translateX(-100%) rotate(45deg); }
+  100% { transform: translateX(100%) rotate(45deg); }
+}
+
+.feather-float {
+  animation: feather-float 20s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes feather-float {
+  0%, 100% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 0.05; }
+  33% { transform: translate(40px, -60px) rotate(15deg) scale(1.1); opacity: 0.12; }
+  66% { transform: translate(-30px, -30px) rotate(-8deg) scale(0.95); opacity: 0.08; }
+}
+
+.feather-sway {
+  animation: feather-sway 12s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+@keyframes feather-sway {
+  0%, 100% { transform: rotate(-8deg) translateX(-5px); }
+  50% { transform: rotate(8deg) translateX(5px); }
+}
+
+.gpu-accelerate {
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+.fade-up-element {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fade-up-element.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
